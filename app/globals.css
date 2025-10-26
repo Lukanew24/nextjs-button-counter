@@ -1,26 +1,70 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0b0b0c;
+  --panel: #141416;
+  --ink: #ffffff;
+  --accent: #ff6a00;
+  --accent-2: #ffd0b2;
+  --muted: #9aa0a6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; }
+html, body { height: 100%; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica Neue, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 800px at 10% 10%, #151517 0%, var(--bg) 55%);
+  color: var(--ink);
 }
+
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+.title { font-size: clamp(2rem, 3vw, 3rem); margin: 0 0 .25rem; letter-spacing: .5px; }
+.subtitle { color: var(--muted); margin: 0 0 2rem; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #232327;
+  border-radius: 16px;
+  padding: 1.25rem;
+  margin: 1rem 0 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.counter { display: grid; gap: 1rem; }
+.row { display: grid; gap: .5rem; align-items: center; }
+.label { font-weight: 600; }
+.input {
+  width: 140px;
+  padding: .5rem .75rem;
+  border-radius: 12px;
+  border: 1px solid #2a2a30;
+  background: #0f0f11;
+  color: var(--ink);
+}
+.help { color: var(--muted); font-size: .9rem; }
+
+.count {
+  font-size: 1.125rem;
+  background: linear-gradient(90deg, rgba(255,106,0,.15), transparent);
+  padding: .75rem 1rem;
+  border-radius: 12px;
+  border: 1px dashed rgba(255,106,0,.3);
+}
+
+.buttons { display: flex; gap: .75rem; }
+.btn {
+  appearance: none;
+  border: 1px solid #2a2a30;
+  background: linear-gradient(180deg, #1a1a1e, #121215);
+  color: var(--ink);
+  padding: .6rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+.btn:active { transform: translateY(0); }
+
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.btn.reset { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(255,106,0,.25) inset; }
